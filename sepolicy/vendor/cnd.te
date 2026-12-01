@@ -1,1 +1,1 @@
-get_prop(cnd, wifi_prop)
+get_prop(cnd, wifi_hal_prop)
