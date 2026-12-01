@@ -1,5 +1,5 @@
 # TimeKeep
-type vendor_timekeep_prop, property_type;
+vendor_public_prop(vendor_timekeep_prop)
 
 # Device init
 vendor_restricted_prop(vendor_karatep_prop)
