@@ -30,3 +30,9 @@ service device-sh /vendor/bin/init.device.sh
     class late_start
     user root
     oneshot
+
+on property:vendor.karatep.multisim=dsds
+    setprop persist.radio.multisim.config dsds
+
+on property:vendor.karatep.multisim=none
+    setprop persist.radio.multisim.config none

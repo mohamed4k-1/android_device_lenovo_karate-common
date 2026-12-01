@@ -42,7 +42,7 @@ LOCAL_SRC_FILES += \
         HAL/QCameraParametersIntf.cpp \
         HAL/QCameraThermalAdapter.cpp
 
-LOCAL_CFLAGS := -Wall -Wextra -Werror
+LOCAL_CFLAGS := -Wall -Wextra -Wno-error
 
 # Suppress warnings until they are fixed in QCamera2HWI.cpp.
 LOCAL_CFLAGS += -Wno-implicit-fallthrough

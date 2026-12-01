@@ -2,3 +2,6 @@ persist.vendor.camera.dbglog        u:object_r:camera_prop:s0
 
 # TimeKeep
 persist.vendor.timeadjust          u:object_r:vendor_timekeep_prop:s0
+
+# Device init
+vendor.karatep.multisim            u:object_r:vendor_karatep_prop:s0
