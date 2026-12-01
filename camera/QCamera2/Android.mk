@@ -45,12 +45,12 @@ LOCAL_SRC_FILES += \
 LOCAL_CFLAGS := -Wall -Wextra -Wno-error
 
 # Suppress warnings until they are fixed in QCamera2HWI.cpp.
-LOCAL_CFLAGS += -Wno-implicit-fallthrough
+LOCAL_CFLAGS += -Wno-implicit-fallthrough -Wno-compound-token-split-by-macro
 
 # System header file path prefix
 LOCAL_CFLAGS += -DSYSTEM_HEADER_PREFIX=sys
 
-LOCAL_CFLAGS += -DHAS_MULTIMEDIA_HINTS -D_ANDROID
+LOCAL_CFLAGS += -DHAS_MULTIMEDIA_HINTS -D_ANDROID -DVANILLA_HAL
 
 
 #use media extension
