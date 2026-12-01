@@ -95,7 +95,6 @@ PRODUCT_PACKAGES += \
 # Camera
 PRODUCT_PACKAGES += \
     camera.msm8937 \
-    Snap \
     libcamshim \
     libfui \
     libshims_android
@@ -150,7 +149,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint sensor
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.0-service
+    android.hardware.biometrics.fingerprint@2.1-service
 
 # FM
 PRODUCT_PACKAGES += \
@@ -491,7 +490,10 @@ PRODUCT_BOOT_JARS += \
 
 # Do not spin up a separate process for the network stack, use an in-process APK.
 PRODUCT_PACKAGES += InProcessNetworkStack
-PRODUCT_PACKAGES += com.android.tethering.inprocess
+PRODUCT_PACKAGES += InProcessTethering
+
+# Relax uses-library checks for prebuilt vendor/QTI packages
+PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
 
 # Inherit common proprietary files
 $(call inherit-product-if-exists, vendor/lenovo/karate-common/karate-common-vendor.mk)
