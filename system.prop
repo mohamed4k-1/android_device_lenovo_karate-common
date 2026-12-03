@@ -16,6 +16,7 @@ ro.qualcomm.cabl=2
 
 # Graphics
 dev.pm.dyn_samplingrate=1
+debug.renderengine.backend=threaded
 
 # Media
 debug.media.codec2=2
