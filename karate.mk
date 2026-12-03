@@ -500,9 +500,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     WfdCommon
 
-# Do not spin up a separate process for the network stack, use an in-process APK.
-PRODUCT_PACKAGES += InProcessNetworkStack
-PRODUCT_PACKAGES += InProcessTethering
 
 # Relax uses-library checks for prebuilt vendor/QTI packages
 PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
