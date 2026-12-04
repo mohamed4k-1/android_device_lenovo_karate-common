@@ -501,6 +501,9 @@ PRODUCT_BOOT_JARS += \
     WfdCommon
 
 
+# Disable APEX compression to save build time and first-boot overhead
+PRODUCT_COMPRESSED_APEX := false
+
 # Relax uses-library checks for prebuilt vendor/QTI packages
 PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
 
