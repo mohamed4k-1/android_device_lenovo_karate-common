@@ -110,6 +110,7 @@ ro.vendor.qti.sys.fw.bg_apps_limit=60
 persist.vendor.data.mode=concurrent
 
 # Radio
+persist.radio.multisim.config=dsds
 ro.telephony.call_ring.multiple=false
 ro.telephony.default_network=9,9
 ro.telephony.use_old_mnc_mcc_format=true
