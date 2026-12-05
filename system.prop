@@ -18,6 +18,9 @@ ro.qualcomm.cabl=2
 dev.pm.dyn_samplingrate=1
 debug.renderengine.backend=threaded
 
+# Iorap
+ro.iorapd.enable=false
+
 # Media
 debug.media.codec2=2
 
