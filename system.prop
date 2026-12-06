@@ -27,6 +27,9 @@ debug.media.codec2=2
 # Radio
 DEVICE_PROVISIONED=1
 ril.subscription.types=NV,RUIM
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
 
 # Surfaceflinger
 debug.sf.use_phase_offsets_as_durations=1
