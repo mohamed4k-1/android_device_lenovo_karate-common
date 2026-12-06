@@ -14,3 +14,5 @@ allow vendor_init time_data_file:dir { search setattr };
 allow vendor_init time_data_file:file setattr;
 
 set_prop(vendor_init, radio_control_prop)
+
+allow vendor_init proc_sched:file w_file_perms;

@@ -13,17 +13,17 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.karate u:object_r:hal_fingerprint_default_exec:s0
 /dev/socket/fpce(/.*)?                                               u:object_r:fingerprint_socket:s0
 /data/fpc(/.*)?                                                      u:object_r:fingerprint_data_file:s0
-/sys/devices/soc/soc:fpc1020(/.*)?		                     u:object_r:sysfs_devices_fingerprint:s0
+/sys/devices(/platform)?/soc/soc:fpc1020(/.*)?		             u:object_r:sysfs_devices_fingerprint:s0
 
 # Init script
 /vendor/bin/init.device.sh                                           u:object_r:qti_init_shell_exec:s0
 
 # Lights
 /(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.karate  u:object_r:hal_light_default_exec:s0
-/sys/devices/soc/leds-qpnp-[0-9]+/leds(/.*)?                         u:object_r:sysfs_leds:s0
+/sys/devices(/platform)?/soc/leds-qpnp-[0-9]+/leds(/.*)?                 u:object_r:sysfs_leds:s0
 
 # TimeKeep
-/sys/devices/soc\.0/qpnp-rtc-8/rtc/rtc0(/.*)?                        u:object_r:sysfs_rtc:s0
+/sys/devices(/platform)?/soc(\.0)?/qpnp-rtc-[0-9]+/rtc/rtc0(/.*)?       u:object_r:sysfs_rtc:s0
 /(system/vendor|vendor)/bin/timekeep                                 u:object_r:timekeep_exec:s0
 
 # Touch
@@ -33,4 +33,4 @@
 /firmware(/.*)?                                                            u:object_r:firmware_file:s0
 
 # Wake gesture
-/sys/devices/soc/78b7000\.i2c/i2c-12/3-[0-9a-f]+/input/input[0-9]+/wake_gesture        u:object_r:proc_touchpanel:s0
+/sys/devices(/platform)?/soc/78b7000\.i2c/i2c-[0-9]+/[0-9]+-[0-9a-f]+/input/input[0-9]+/wake_gesture u:object_r:proc_touchpanel:s0
