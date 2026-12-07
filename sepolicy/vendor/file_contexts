@@ -31,6 +31,7 @@
 
 # Root files
 /firmware(/.*)?                                                            u:object_r:firmware_file:s0
+/persist(/.*)?                                                             u:object_r:mnt_vendor_file:s0
 
 # Wake gesture
 /sys/devices(/platform)?/soc/78b7000\.i2c/i2c-[0-9]+/[0-9]+-[0-9a-f]+/input/input[0-9]+/wake_gesture u:object_r:proc_touchpanel:s0
