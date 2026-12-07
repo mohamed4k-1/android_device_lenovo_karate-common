@@ -74,6 +74,9 @@ function 8937_sched_dcvs_eas()
     #default value for hispeed_load is 90, for 8937 it should be 85
     echo 85 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_load
 
+    # input boost configuration
+    echo "0:1094400 4:768000" > /sys/module/cpu_boost/parameters/input_boost_freq
+    echo 40 > /sys/module/cpu_boost/parameters/input_boost_ms
 }
 
 function configure_automotive_sku_parameters() {
