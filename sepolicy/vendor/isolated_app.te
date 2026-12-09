@@ -1,0 +1,3 @@
+# Isolated WebView/Chrome renderer startup probes (observed in log (2).txt)
+dontaudit isolated_app content_capture_service:service_manager find;
+dontaudit isolated_app vendor_default_prop:file r_file_perms;

@@ -1,4 +1,4 @@
-dontaudit untrusted_app proc:file r_file_perms;
+dontaudit untrusted_app_all proc:file r_file_perms;
 
 # ---------------------------------------------------------------------------
 # Third-party "kernel manager" / telemetry probes.
@@ -13,21 +13,24 @@ dontaudit untrusted_app proc:file r_file_perms;
 # ---------------------------------------------------------------------------
 
 # /sys/devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/{gpu_available_frequencies,gpubusy,devfreq}
-dontaudit untrusted_app sysfs_kgsl:file r_file_perms;
-dontaudit untrusted_app sysfs_kgsl:lnk_file r_file_perms;
+dontaudit untrusted_app_all sysfs_kgsl:file r_file_perms;
+dontaudit untrusted_app_all sysfs_kgsl:lnk_file r_file_perms;
 
 # /sys/devices/virtual/block/zram0/{initstate,disksize,...}
-dontaudit untrusted_app sysfs_zram:dir search;
-dontaudit untrusted_app sysfs_zram:file r_file_perms;
+dontaudit untrusted_app_all sysfs_zram:dir search;
+dontaudit untrusted_app_all sysfs_zram:file r_file_perms;
 
 # /proc/swaps
-dontaudit untrusted_app proc_swaps:file r_file_perms;
+dontaudit untrusted_app_all proc_swaps:file r_file_perms;
 
 # /proc/tty/drivers (root/emulator detection)
-dontaudit untrusted_app proc_tty_drivers:file r_file_perms;
+dontaudit untrusted_app_all proc_tty_drivers:file r_file_perms;
 
 # __properties__ files for ro.serialno and ro.kernel.qemu
-dontaudit untrusted_app { qemu_hw_prop serialno_prop }:file r_file_perms;
+dontaudit untrusted_app_all { qemu_hw_prop serialno_prop }:file r_file_perms;
 
 # Service lookups of app-provided (unlabeled) services, e.g. "shizuku"
-dontaudit untrusted_app default_android_service:service_manager find;
+dontaudit untrusted_app_all default_android_service:service_manager find;
+
+# Vendor default properties probed by apps (observed in log (2).txt)
+dontaudit untrusted_app_all vendor_default_prop:file r_file_perms;

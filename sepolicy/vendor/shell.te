@@ -1,0 +1,2 @@
+# ADB/Bugjaeger shell helper probes (observed in log (1).txt)
+dontaudit shell qemu_sf_lcd_density_prop:file r_file_perms;
