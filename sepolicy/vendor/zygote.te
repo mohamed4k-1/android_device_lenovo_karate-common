@@ -1,1 +1,5 @@
 get_prop(zygote, exported_camera_prop);
+
+# Some app-side debugging/profiling probes make zygote attempt to ptrace a
+# child untrusted_app process; the attempt always fails and is harmless noise.
+dontaudit zygote untrusted_app:process ptrace;

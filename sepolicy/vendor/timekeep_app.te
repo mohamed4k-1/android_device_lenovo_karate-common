@@ -27,3 +27,8 @@ allow timekeep_app vendor_data_file:file { write open getattr };
 
 # Set the persist.vendor.timeadjust property
 set_prop(timekeep_app, vendor_timekeep_prop)
+
+# TimeKeep enumerates all registered services on boot (SystemServiceRegistry
+# / ServiceManager.listServices()) and is denied lookup of services it has no
+# business with. Harmless noise; no functionality depends on it.
+dontaudit timekeep_app { game_service content_capture_service }:service_manager find;

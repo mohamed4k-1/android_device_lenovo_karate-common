@@ -1,0 +1,5 @@
+# mkswap runs in the toolbox domain (init.qcom.post_boot.sh /
+# swapon_all on the zram device) and asks for CAP_KILL while setting up the
+# swap area. It succeeded in the permissive log (3).txt only because the
+# denial was not enforced - keep the behaviour identical under enforcing.
+allow toolbox self:capability kill;

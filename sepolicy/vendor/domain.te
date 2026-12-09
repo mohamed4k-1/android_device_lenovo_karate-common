@@ -1,2 +1,11 @@
 # Silence /dev/stune logspam
 dontaudit domain device:file w_file_perms;
+
+# Zygote exposes the USAP pool to every process it spawns; app processes
+# inherit that socket and query it with getsockopt() (getopt) while tearing
+# down/closing their fds. The call is not required for the app to run (the
+# result is only used for peer-credential bookkeeping) and the denial is
+# emitted for every single app process, so only suppress the audit spam.
+# Seen in log (3).txt for system_app, platform_app, priv_app, untrusted_app,
+# untrusted_app_29, radio, shell, permissioncontroller_app and timekeep_app.
+dontaudit appdomain zygote:unix_stream_socket getopt;

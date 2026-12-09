@@ -1,1 +1,33 @@
 dontaudit untrusted_app proc:file r_file_perms;
+
+# ---------------------------------------------------------------------------
+# Third-party "kernel manager" / telemetry probes.
+#
+# log (3).txt shows com.franco.kernel, uz.unnarsx.cherrygram and friends
+# reading GPU/zram/swap/proc nodes and restricted properties at startup.
+# None of this is needed by the platform, the accesses fail gracefully, and
+# granting them to untrusted_app would both widen the attack surface and
+# conflict with the AOSP neverallow rules that keep untrusted apps away from
+# sysfs_type/proc_type and from serialno_prop/qemu_hw_prop.
+# Only the audit noise is suppressed - no allow rule is added on purpose.
+# ---------------------------------------------------------------------------
+
+# /sys/devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/{gpu_available_frequencies,gpubusy,devfreq}
+dontaudit untrusted_app sysfs_kgsl:file r_file_perms;
+dontaudit untrusted_app sysfs_kgsl:lnk_file r_file_perms;
+
+# /sys/devices/virtual/block/zram0/{initstate,disksize,...}
+dontaudit untrusted_app sysfs_zram:dir search;
+dontaudit untrusted_app sysfs_zram:file r_file_perms;
+
+# /proc/swaps
+dontaudit untrusted_app proc_swaps:file r_file_perms;
+
+# /proc/tty/drivers (root/emulator detection)
+dontaudit untrusted_app proc_tty_drivers:file r_file_perms;
+
+# __properties__ files for ro.serialno and ro.kernel.qemu
+dontaudit untrusted_app { qemu_hw_prop serialno_prop }:file r_file_perms;
+
+# Service lookups of app-provided (unlabeled) services, e.g. "shizuku"
+dontaudit untrusted_app default_android_service:service_manager find;
