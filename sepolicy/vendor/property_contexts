@@ -5,3 +5,10 @@ persist.vendor.timeadjust          u:object_r:vendor_timekeep_prop:s0
 
 # Device init
 vendor.karatep.multisim            u:object_r:vendor_karatep_prop:s0
+
+# Camera
+vidc.enc.dcvs.extra-buff-count     u:object_r:camera_prop:s0
+
+# Wifi
+vendor.wlan.driver.ath             u:object_r:vendor_wifi_version:s0
+vendor.wlan.driver.config          u:object_r:vendor_wifi_version:s0

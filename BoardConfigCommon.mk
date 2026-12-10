@@ -107,6 +107,8 @@ TARGET_SCREEN_DENSITY := 480
 USE_DEVICE_SPECIFIC_DISPLAY := true
 DEVICE_SPECIFIC_DISPLAY_PATH := hardware/mithorium/display/hal
 QCOM_SOONG_NAMESPACE := hardware/mithorium/display
+# Keep msm8996 namespace active so os_pickup.mk picks up msm8996 audio and media HALs
+PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/msm8996
 TARGET_USES_COLOR_METADATA := true
 TARGET_PROVIDES_LIBLIGHT := true
 

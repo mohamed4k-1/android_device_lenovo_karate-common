@@ -19,7 +19,7 @@ on init
 
 on post-fs-data
     # Create dir for fpc
-    mkdir /data/fpc 0770 system system
+    mkdir /data/fpc 0770 system system encryption=Require
 
 on boot
     # Fpc
